@@ -1,0 +1,82 @@
+/* eslint-disable react-refresh/only-export-components */
+import { createContext, useContext, useState, useCallback, useMemo, type ReactNode } from 'react';
+import type { AuthUser } from '../types/auth';
+import { authService } from '../services/authService';
+
+interface AuthContextType {
+  user: AuthUser | null;
+  isAuthenticated: boolean;
+  isLoading: boolean;
+  login: (email: string, password: string) => Promise<void>;
+  logout: () => void;
+  updateUserSession: (userData: Partial<AuthUser>) => void;
+  isAdmin: boolean;
+  isSupervisor: boolean;
+  isOperator: boolean;
+}
+
+const AuthContext = createContext<AuthContextType | null>(null);
+
+export function AuthProvider({ children }: Readonly<{ children: ReactNode }>) {
+  const [user, setUser] = useState<AuthUser | null>(() => {
+    try {
+      const stored = localStorage.getItem('aurora-auth');
+      if (stored) {
+        return JSON.parse(stored) as AuthUser;
+      }
+    } catch {
+      try { localStorage.removeItem('aurora-auth'); } catch { /* ignore */ }
+    }
+    return null;
+  });
+  const [isLoading] = useState(false);
+
+  const login = useCallback(async (email: string, password: string) => {
+    const flatUser = await authService.login({ email, password });
+    setUser(flatUser);
+    localStorage.setItem('aurora-auth', JSON.stringify(flatUser));
+  }, []);
+
+  const logout = useCallback(() => {
+    if (user?.refreshToken) {
+      authService.logout(user.refreshToken).catch(() => {});
+    }
+    setUser(null);
+    localStorage.removeItem('aurora-auth');
+  }, [user]);
+
+  const updateUserSession = useCallback((userData: Partial<AuthUser>) => {
+    setUser(prev => {
+      if (!prev) return null;
+      const updated = { ...prev, ...userData };
+      localStorage.setItem('aurora-auth', JSON.stringify(updated));
+      return updated;
+    });
+  }, []);
+
+  const role = user?.role;
+
+  const value = useMemo(() => ({
+    user,
+    isAuthenticated: !!user,
+    isLoading,
+    login,
+    logout,
+    updateUserSession,
+    isAdmin: role === 'ADMIN',
+    isSupervisor: role === 'SUPERVISOR' || role === 'ADMIN',
+    isOperator: role === 'OPERATOR',
+  }), [user, isLoading, login, logout, updateUserSession, role]);
+
+  return (
+    <AuthContext.Provider value={value}>
+      {children}
+    </AuthContext.Provider>
+  );
+}
+
+export function useAuth() {
+  const ctx = useContext(AuthContext);
+  if (!ctx) throw new Error('useAuth must be used within AuthProvider');
+  return ctx;
+}

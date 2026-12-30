@@ -1,0 +1,185 @@
+# ========================
+# Java / Maven
+# ========================
+target/
+!.mvn/wrapper/maven-wrapper.jar
+!**/src/main/**/target/
+!**/src/test/**/target/
+*.class
+*.jar
+*.war
+*.ear
+*.log
+hs_err_pid*
+replay_pid*
+
+# ========================
+# Node / React
+# ========================
+node_modules/
+dist/
+build/
+.cache/
+*.tsbuildinfo
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# ========================
+# Python
+# ========================
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+*.egg
+.venv/
+venv/
+env/
+*.whl
+.pytest_cache/
+htmlcov/
+.coverage
+coverage.xml
+
+# ========================
+# Docker
+# ========================
+docker-compose.override.yml
+
+# ========================
+# IDE
+# ========================
+.idea/
+*.iml
+*.iws
+*.ipr
+.vscode/
+*.swp
+*.swo
+*~
+.project
+.classpath
+.settings/
+.factorypath
+
+# ========================
+# OS
+# ========================
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ========================
+# Environment
+# ========================
+.env
+*.env.local
+
+# ========================
+# Audio / Data files
+# ========================
+*.wav
+*.mp3
+*.ogg
+audio_files/
+letters/
+
+# ========================
+# Coverage / Reports
+# ========================
+jacoco.exec
+sonar-project.properties.local
+
+# ========================
+# WhatsApp session & cache
+# ========================
+.wwebjs_auth/
+.wwebjs_cache/
+
+# ========================
+# Fichiers temporaires / non-code
+# ========================
+scratch/
+*.pptx
+localtunnel.log
+localtunnel_err.log
+test_rag.py
+generate_presentation.py
+seed-demo-data.ps1
+start-twilio-demo.ps1
+tests-e2e.ps1
+
+# ========================
+# Kubernetes secrets (never commit real values!)
+# ========================
+k8s/secrets/*.yml
+!k8s/secrets/secrets-template.yml
+
+# ========================
+# Monitoring data
+# ========================
+prometheus_data/
+grafana_data/
+infrastructure/monitoring/alertmanager/secrets/
+
+# Staging secrets - never commit
+.staging.env
+.env
+
+rapport/
+rapport_clean/
+rapport_final/
+rapport_overleaf.zip
+presentation_soutenance/
+compact.txt
+ANALYSE_COMPLETE.md
+architecture_diagram_spec.md
+ticket_lifecycle_analysis.md
+
+# ========================
+# GitHub Actions self-hosted runner
+# ========================
+actions-runner/
+
+# ========================
+# Local Scripts and Analysis Reports
+# ========================
+sonar_issues.py
+sonar_issues_full.json
+analyze_test_constants.py
+fix_test_constants.py
+expert_analysis_results.md
+audit_expert_rules_decision.md
+EXPLICATION_MOTEUR_REGLES.md
+trace_data_decision_scoring.md
+dashboard-admin.yaml
+autoassist_logo.png
+
+# ========================
+# General Document & Report Exclusions
+# ========================
+*.pdf
+*.zip
+*.tar.gz
+*.tgz
+*.rar
+*.7z
+*.docx
+*.doc
+*.xlsx
+*.xls
+*.pptx
+*.ppt
+*.odp
+*.md
+!README.md
+!**/README.md
+
+soutenance_prep/

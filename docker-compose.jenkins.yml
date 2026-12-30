@@ -1,0 +1,55 @@
+# ============================================================
+# Jenkins CI/CD — Local Infrastructure
+# Usage: docker compose -f docker-compose.jenkins.yml up -d
+# Access: http://localhost:8082
+# ============================================================
+name: cicd
+services:
+  jenkins:
+    build:
+      context: ./infrastructure/jenkins
+      dockerfile: Dockerfile
+    container_name: cicd-jenkins
+    user: root
+    ports:
+      - "8090:8080"
+      - "50000:50000"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - jenkins_data:/var/jenkins_home
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ./infrastructure/jenkins/plugins.txt:/usr/share/jenkins/ref/plugins.txt
+      - ./infrastructure/jenkins/init.groovy.d:/var/jenkins_home/init.groovy.d:ro
+    environment:
+      - JAVA_OPTS=-Xmx1g -Djenkins.install.runSetupWizard=true
+      - TZ=Europe/Paris
+    networks:
+      - callmgmt-net
+    restart: unless-stopped
+
+  # Docker Registry — Local image storage (no GHCR billing)
+  docker-registry:
+    image: registry:2
+    container_name: cicd-registry
+    ports:
+      - "5000:5000"
+    volumes:
+      - registry_data:/var/lib/registry
+    networks:
+      - callmgmt-net
+    restart: unless-stopped
+
+networks:
+  callmgmt-net:
+    name: call-management-system_callmgmt-net
+    external: true
+
+
+volumes:
+  jenkins_data:
+    name: call-management-system_jenkins_data
+    external: true
+  registry_data:
+    name: call-management-system_registry_data
+    external: true

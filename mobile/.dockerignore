@@ -1,0 +1,37 @@
+# Flutter / Dart
+.dart_tool/
+.idea/
+.flutter-plugins
+.flutter-plugins-dependencies
+# Exclure les builds mobiles mais garder build/web
+build/app/
+build/ios/
+build/android/
+.packages
+.pub-cache/
+.pub/
+
+# IDE
+*.iml
+*.ipr
+*.iws
+.vscode/
+
+# Platform builds (not needed for web)
+android/.gradle/
+android/app/build/
+ios/Pods/
+ios/.symlinks/
+linux/flutter/
+macos/Flutter/
+windows/flutter/
+
+# OS
+.DS_Store
+*.swp
+*.swo
+Thumbs.db
+
+# Test
+test/
+coverage/
